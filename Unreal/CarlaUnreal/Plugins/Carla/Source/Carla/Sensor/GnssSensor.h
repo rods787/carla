@@ -63,15 +63,15 @@ private:
 
   carla::geom::GeoLocation CurrentGeoReference;
 
-  float LatitudeDeviation;
-  float LongitudeDeviation;
-  float AltitudeDeviation;
+  float LatitudeDeviation = 0.0f;
+  float LongitudeDeviation = 0.0f;
+  float AltitudeDeviation = 0.0f;
 
-  float LatitudeBias;
-  float LongitudeBias;
-  float AltitudeBias;
+  float LatitudeBias = 0.0f;
+  float LongitudeBias = 0.0f;
+  float AltitudeBias = 0.0f;
 
-  double LatitudeValue;
-  double LongitudeValue;
-  double AltitudeValue;
+  double LatitudeValue = 0.0;
+  double LongitudeValue = 0.0;
+  double AltitudeValue = 0.0;
 };

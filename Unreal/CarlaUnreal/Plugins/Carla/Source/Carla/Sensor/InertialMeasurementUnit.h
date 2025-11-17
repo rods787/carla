@@ -89,7 +89,7 @@ private:
   std::array<FVector, 2> PrevLocation;
 
   /// Used to compute the acceleration
-  float PrevDeltaTime;
+  float PrevDeltaTime = 0.0f;
 
   /// Accelerometer value calculated after each PostPhysTick
   carla::geom::Vector3D AccelerometerValue;
@@ -98,6 +98,6 @@ private:
   carla::geom::Vector3D GyroscopeValue;
 
   /// Magnetometer value calculated after each PostPhysTick
-  float CompassValue;
+  float CompassValue = 0.0f;
 	
 };

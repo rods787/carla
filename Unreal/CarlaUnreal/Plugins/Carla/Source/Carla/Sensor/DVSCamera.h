@@ -20,13 +20,13 @@ namespace dvs
   /// DVS Configuration structure
   struct Config
   {
-    float Cp;
-    float Cm;
-    float sigma_Cp;
-    float sigma_Cm;
-    std::uint64_t refractory_period_ns;
-    bool use_log;
-    float log_eps;
+    float Cp = 0.3f;
+    float Cm = 0.3f;
+    float sigma_Cp = 0.0f;
+    float sigma_Cm = 0.0f;
+    std::uint64_t refractory_period_ns = 0;
+    bool use_log = true;
+    float log_eps = 0.001f;
   };
 
   inline constexpr std::int64_t secToNanosec(double seconds)
