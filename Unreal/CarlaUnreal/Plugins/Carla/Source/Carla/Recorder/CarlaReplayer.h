@@ -37,14 +37,14 @@ class CarlaReplayer
 public:
   struct PlayAfterLoadMap
   {
-    bool Enabled;
+    bool Enabled = false;
     std::string Filename;
     FString Mapfile;
-    double TimeStart;
-    double Duration;
-    uint32_t FollowId;
-    double TimeFactor;
-    bool ReplaySensors;
+    double TimeStart = 0.0;
+    double Duration = 0.0;
+    uint32_t FollowId = 0;
+    double TimeFactor = 1.0;
+    bool ReplaySensors = false;
   };
 
   static PlayAfterLoadMap Autoplay;
