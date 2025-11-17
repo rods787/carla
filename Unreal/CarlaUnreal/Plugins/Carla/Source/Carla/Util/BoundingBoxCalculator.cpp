@@ -54,8 +54,24 @@ FBoundingBox UBoundingBoxCalculator::GetActorBoundingBox(const AActor *Actor, ui
       auto Capsule = Character->GetCapsuleComponent();
       if (Capsule != nullptr)
       {
-        const auto Radius = Capsule->GetScaledCapsuleRadius();
-        const auto HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+        auto Radius = Capsule->GetScaledCapsuleRadius();
+        auto HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+
+        // Check if this is a wheelchair user by examining the actor name or dimensions
+        FString ActorName = Actor->GetName();
+        bool bIsWheelchairUser = ActorName.Contains(TEXT("wheelchair"), ESearchCase::IgnoreCase);
+
+        // Wheelchair users are in a sitting position with different dimensions
+        // If the capsule is significantly shorter than a typical standing adult (~90cm half-height),
+        // it likely represents a seated person and needs adjusted bounding box
+        if (bIsWheelchairUser || HalfHeight < 75.0f)
+        {
+          // Wheelchair dimensions: wider radius, shorter height for sitting posture
+          // Typical wheelchair bounding box: ~50cm radius, ~65cm half-height
+          Radius = FMath::Max(Radius, 50.0f);  // Ensure minimum width for wheelchair
+          HalfHeight = FMath::Min(HalfHeight, 65.0f);  // Limit height for seated posture
+        }
+
         // Characters have the pivot point centered.
         FVector Origin = {0.0f, 0.0f, 0.0f};
         FVector Extent = {Radius, Radius, HalfHeight};
