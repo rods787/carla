@@ -13,7 +13,7 @@ The key factors in preparing a custom vehicle for CARLA lie in rigging the vehic
 	* [Armature](#add-an-armature)
     * [Parenting](#parenting)
     * [Assignment](#assigning-car-parts-to-bones) 
-	* [Blender add-on](#blender-ue4-vehicle-rigging-add-on)
+	* [Blender add-on](#blender-ue5-vehicle-rigging-add-on)
     * [Export](#export)  
 * __[Import into Unreal Engine](#importing-into-unreal-engine)__   
 	* [Physics asset](#setting-the-physics-asset)  
