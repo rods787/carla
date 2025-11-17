@@ -71,9 +71,9 @@ def get_image_point(loc, K, w2c):
         # transform to camera coordinates
         point_camera = np.dot(w2c, point)
 
-        # New we must change from UE4's coordinate system to an "standard"
+        # Now we must change from Unreal Engine's coordinate system to a "standard"
         # (x, y ,z) -> (y, -z, x)
-        # and we remove the fourth componebonent also
+        # and we remove the fourth component also
         point_camera = [point_camera[1], -point_camera[2], point_camera[0]]
 
         # now project 3D->2D using the camera matrix
