@@ -176,7 +176,10 @@ namespace nav {
         }
 
         // assign the first point to go (second in the list)
-        SetWalkerNextPoint(id);
+        // Check if route is not empty to avoid infinite recursion
+        if (!info.route.empty()) {
+            SetWalkerNextPoint(id);
+        }
         return true;
     }
 
