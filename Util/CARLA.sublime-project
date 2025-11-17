@@ -149,16 +149,6 @@
 			}
 		},
 		{
-			"name": "CARLA - make PythonAPI (Python 2)",
-			"working_dir": "${project_path}/..",
-			"file_regex": "^../../([^:]*):([0-9]+):?([0-9]+)?:? (.*)$",
-			"syntax": "Packages/Makefile/Make Output.sublime-syntax",
-			"linux":
-			{
-				"shell_cmd": "CARLA_BUILD_NO_COLOR=true make PythonAPI.2"
-			}
-		},
-		{
 			"name": "CARLA - make PythonAPI (Python 3)",
 			"working_dir": "${project_path}/..",
 			"file_regex": "^../../([^:]*):([0-9]+):?([0-9]+)?:? (.*)$",
@@ -226,16 +216,6 @@
 			"linux":
 			{
 				"shell_cmd": "CARLA_BUILD_NO_COLOR=true make check.PythonAPI"
-			}
-		},
-		{
-			"name": "CARLA - make check (PythonAPI for Python 2)",
-			"working_dir": "${project_path}/..",
-			"file_regex": "^../../([^:]*):([0-9]+):?([0-9]+)?:? (.*)$",
-			"syntax": "Packages/Makefile/Make Output.sublime-syntax",
-			"linux":
-			{
-				"shell_cmd": "CARLA_BUILD_NO_COLOR=true make check.PythonAPI.2"
 			}
 		},
 		{
