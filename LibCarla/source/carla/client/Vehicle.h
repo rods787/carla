@@ -46,6 +46,9 @@ namespace client {
     /// Switch on/off this vehicle's autopilot.
     void SetAutopilot(bool enabled = true, uint16_t tm_port = TM_DEFAULT_PORT);
 
+    /// Check if this vehicle's autopilot is enabled.
+    bool IsAutopilotEnabled(uint16_t tm_port = TM_DEFAULT_PORT) const;
+
     /// Switch on/off this vehicle's autopilot.
     void ShowDebugTelemetry(bool enabled = true);
 

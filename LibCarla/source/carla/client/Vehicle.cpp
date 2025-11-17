@@ -14,6 +14,8 @@
 
 #include "carla/trafficmanager/TrafficManager.h"
 
+#include <algorithm>
+
 namespace carla {
 
 using TM = traffic_manager::TrafficManager;
@@ -42,6 +44,13 @@ namespace client {
     } else {
       tm.UnregisterVehicles({shared_from_this()});
     }
+  }
+
+  bool Vehicle::IsAutopilotEnabled(uint16_t tm_port) const {
+    TM tm(GetEpisode(), tm_port);
+    auto registered_ids = tm.GetRegisteredVehiclesIDs();
+    ActorId my_id = GetId();
+    return std::find(registered_ids.begin(), registered_ids.end(), my_id) != registered_ids.end();
   }
 
   void Vehicle::ShowDebugTelemetry(bool enabled) {
