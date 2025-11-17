@@ -23,29 +23,29 @@ namespace rpc {
     /// @name Weather presets
     /// @{
 
-    static WeatherParameters Default;
-    static WeatherParameters ClearNoon;
-    static WeatherParameters CloudyNoon;
-    static WeatherParameters WetNoon;
-    static WeatherParameters WetCloudyNoon;
-    static WeatherParameters MidRainyNoon;
-    static WeatherParameters HardRainNoon;
-    static WeatherParameters SoftRainNoon;
-    static WeatherParameters ClearSunset;
-    static WeatherParameters CloudySunset;
-    static WeatherParameters WetSunset;
-    static WeatherParameters WetCloudySunset;
-    static WeatherParameters MidRainSunset;
-    static WeatherParameters HardRainSunset;
-    static WeatherParameters SoftRainSunset;
-    static WeatherParameters ClearNight;
-    static WeatherParameters CloudyNight;
-    static WeatherParameters WetNight;
-    static WeatherParameters WetCloudyNight;
-    static WeatherParameters SoftRainNight;
-    static WeatherParameters MidRainyNight;
-    static WeatherParameters HardRainNight;
-    static WeatherParameters DustStorm;
+    static const WeatherParameters Default;
+    static const WeatherParameters ClearNoon;
+    static const WeatherParameters CloudyNoon;
+    static const WeatherParameters WetNoon;
+    static const WeatherParameters WetCloudyNoon;
+    static const WeatherParameters MidRainyNoon;
+    static const WeatherParameters HardRainNoon;
+    static const WeatherParameters SoftRainNoon;
+    static const WeatherParameters ClearSunset;
+    static const WeatherParameters CloudySunset;
+    static const WeatherParameters WetSunset;
+    static const WeatherParameters WetCloudySunset;
+    static const WeatherParameters MidRainSunset;
+    static const WeatherParameters HardRainSunset;
+    static const WeatherParameters SoftRainSunset;
+    static const WeatherParameters ClearNight;
+    static const WeatherParameters CloudyNight;
+    static const WeatherParameters WetNight;
+    static const WeatherParameters WetCloudyNight;
+    static const WeatherParameters SoftRainNight;
+    static const WeatherParameters MidRainyNight;
+    static const WeatherParameters HardRainNight;
+    static const WeatherParameters DustStorm;
 
     /// @}
 
