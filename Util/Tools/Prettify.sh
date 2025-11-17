@@ -125,7 +125,7 @@ elif [[ -f ${PRETTIFY_FILE} ]] ; then
     log "autopep8 ${PRETTIFY_FILE}"
     ${AUTOPEP8_COMMAND} ${PRETTIFY_FILE}
   elif [[ ${PRETTIFY_FILE} == *Unreal/CarlaUnreal/* ]] ; then
-    log "uncrustify for UE4 ${PRETTIFY_FILE}"
+    log "uncrustify for Unreal Engine ${PRETTIFY_FILE}"
     ${UNCRUSTIFY_COMMAND} -c ${UNCRUSTIFY_UE4_CONFIG} ${PRETTIFY_FILE}
   else
     log "uncrustify ${PRETTIFY_FILE}"
