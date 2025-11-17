@@ -131,7 +131,12 @@ carla::rpc::VehicleControl RssRestrictor::RestrictVehicleControl(
       double brake_acceleration =
           std::fabs(static_cast<double>(proper_response.accelerationRestrictions.longitudinalRange.minimum));
       double sum_brake_torque = mass * brake_acceleration * radius / 100.0;
-      restricted_vehicle_control.brake = std::min(static_cast<float>(sum_brake_torque / sum_max_brake_torque), 1.0f);
+      if (sum_max_brake_torque > 0.0f) {
+        restricted_vehicle_control.brake = std::min(static_cast<float>(sum_brake_torque / sum_max_brake_torque), 1.0f);
+      } else {
+        // If no brake torque available, apply maximum brake value
+        restricted_vehicle_control.brake = 1.0f;
+      }
     }
   }
   if (restricted_vehicle_control != vehicle_control) {
