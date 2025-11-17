@@ -634,7 +634,7 @@ private:
     {
       TRACE_CPUPROFILER_EVENT_SCOPE_STR("GBuffer Decode");
       void *PixelData;
-      int32 SourcePitch;
+      int32 SourcePitch = 0;
       FIntPoint SourceExtent;
       GBufferData.MapTextureData(
           TextureID,

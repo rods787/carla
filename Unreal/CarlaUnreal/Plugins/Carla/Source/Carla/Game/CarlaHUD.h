@@ -36,7 +36,7 @@ struct HUDString
   FString Str { "" };
   FVector Location;
   FColor Color;
-  double TimeToDie;
+  double TimeToDie = 0.0;
 };
 
 /// Class to draw on HUD

@@ -72,8 +72,8 @@ struct FHeightMapData
 // private:
   FDVector WorldSize;
   FDVector Offset;
-  uint32_t Size_X;
-  uint32_t Size_Y;
+  uint32_t Size_X = 0;
+  uint32_t Size_Y = 0;
   float MinHeight = 0.0f;
   float MaxHeight = 10.0f;
   float Scale_Z = 1;

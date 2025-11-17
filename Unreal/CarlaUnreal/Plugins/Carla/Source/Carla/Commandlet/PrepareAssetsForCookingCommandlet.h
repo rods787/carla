@@ -34,7 +34,7 @@ struct CARLA_API FPackageParams
 
   FString Name;
 
-  bool bOnlyPrepareMaps;
+  bool bOnlyPrepareMaps = false;
 };
 
 /// Struct containing map data read from .Package.json file.
@@ -47,7 +47,7 @@ struct CARLA_API FMapData
 
   FString Path;
 
-  bool bUseCarlaMapMaterials;
+  bool bUseCarlaMapMaterials = true;
 };
 
 /// Struct containing all assets data read from .Package.json file.

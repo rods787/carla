@@ -118,7 +118,7 @@ public:
 
   TSubclassOf<AActor> Model;
 
-  int PoleIndex;
+  int PoleIndex = -1;
 
   virtual AActor* RespawnActor(UCarlaEpisode* CarlaEpisode, const FActorInfo& Info) override;
 

@@ -62,7 +62,7 @@ class PID
     float Kd = 0.0f;
 
   private:
-    float SetPoint;
+    float SetPoint = 0.0f;
 
     // Out Limits
     float MinOutput = -1.0f;

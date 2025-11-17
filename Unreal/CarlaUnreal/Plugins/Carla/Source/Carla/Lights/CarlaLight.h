@@ -89,7 +89,7 @@ struct FCarlaLightOptions
 {
 	FLinearColor LightColor;
 
-	float LightIntensity;
+	float LightIntensity = 0.0f;
 
 	ELightType LightType = ELightType::Street;
 

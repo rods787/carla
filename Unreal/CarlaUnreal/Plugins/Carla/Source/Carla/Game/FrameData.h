@@ -65,8 +65,8 @@ class FFrameData
   #pragma pack(push, 1)
   struct Header
   {
-    char Id;
-    uint32_t Size;
+    char Id = 0;
+    uint32_t Size = 0;
   };
   #pragma pack(pop)
 
