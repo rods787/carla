@@ -77,6 +77,7 @@ class LocalPlanner(object):
         # Base parameters
         self._dt = 1.0 / 20.0
         self._target_speed = 20.0  # Km/h
+        self._user_target_speed = 20.0  # Km/h - stores user's desired speed when not following speed limits
         self._sampling_radius = 2.0
         self._args_lateral_dict = {'K_P': 1.95, 'K_I': 0.05, 'K_D': 0.2, 'dt': self._dt}
         self._args_longitudinal_dict = {'K_P': 1.5, 'K_I': 0.05, 'K_D': 0.2, 'dt': self._dt}
@@ -94,6 +95,7 @@ class LocalPlanner(object):
                 self._dt = opt_dict['dt']
             if 'target_speed' in opt_dict:
                 self._target_speed = opt_dict['target_speed']
+                self._user_target_speed = opt_dict['target_speed']
             if 'sampling_radius' in opt_dict:
                 self._sampling_radius = opt_dict['sampling_radius']
             if 'lateral_control_dict' in opt_dict:
@@ -148,6 +150,7 @@ class LocalPlanner(object):
             print("WARNING: The max speed is currently set to follow the speed limits. "
                   "Use 'follow_speed_limits' to deactivate this")
         self._target_speed = speed
+        self._user_target_speed = speed
 
     def follow_speed_limits(self, value=True):
         """
@@ -157,6 +160,9 @@ class LocalPlanner(object):
         :return:
         """
         self._follow_speed_limits = value
+        # When disabling speed limits, restore the user's target speed
+        if not value:
+            self._target_speed = self._user_target_speed
 
     def _compute_next_waypoints(self, k=1):
         """
