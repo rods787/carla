@@ -158,7 +158,7 @@ void ACityMapMeshHolder::UpdateMap() {}
 
 void ACityMapMeshHolder::DeletePieces()
 {
-  //this part will be deprecated: remove the instanced static mesh components
+  // TODO: This section is planned for deprecation - remove the instanced static mesh components
   TArray<UInstancedStaticMeshComponent*> oldcomponents;
   GetComponents(oldcomponents);
   for (int32 i=0;i<oldcomponents.Num();i++)
