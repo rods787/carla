@@ -40,9 +40,9 @@ private:
 
 private:
 
-  float Distance;
+  float Distance = 5.0f;  // Default 5 meters
 
-  float HitRadius;
+  float HitRadius = 0.5f;  // Default 0.5 meters
 
   bool bOnlyDynamics = false;
 
