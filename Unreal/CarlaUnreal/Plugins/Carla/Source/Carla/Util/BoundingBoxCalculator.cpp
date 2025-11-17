@@ -101,7 +101,6 @@ FBoundingBox UBoundingBoxCalculator::GetActorBoundingBox(const AActor *Actor, ui
     FTransform Transform = Actor->GetActorTransform();
     BB.Origin = Transform.InverseTransformPosition(BB.Origin);
     BB.Rotation = Transform.InverseTransformRotation(BB.Rotation.Quaternion()).Rotator();
-    BB.Rotation = Transform.GetRotation().Rotator();
     return BB;
 
   }
