@@ -50,7 +50,7 @@ FActorSpawnResult APropActorFactory::SpawnActor(
 
   if(StaticMeshActor == nullptr)
   {
-    SpawnResult.Status = EActorSpawnResultStatus::Collision;
+    SpawnResult.Status = EActorSpawnResultStatus::UnknownError;
     return SpawnResult;
   }
 
