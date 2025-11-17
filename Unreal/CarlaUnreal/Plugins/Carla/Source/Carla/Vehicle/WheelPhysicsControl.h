@@ -72,67 +72,67 @@ struct CARLA_API FWheelPhysicsControl
 
   /** Radius of the wheel */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.01", UIMin = "0.01"))
-  float WheelRadius;
+  float WheelRadius = 30.0f;
 
   /** Width of the wheel */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.01", UIMin = "0.01"))
-  float WheelWidth;
+  float WheelWidth = 20.0f;
 
   /** Mass of the wheel Kg */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.01", UIMin = "0.01"))
-  float WheelMass;
+  float WheelMass = 20.0f;
 
   /** Tyre Cornering Ability */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  float CorneringStiffness;
+  float CorneringStiffness = 1000.0f;
 
   /** Friction Force Multiplier */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  float FrictionForceMultiplier;
+  float FrictionForceMultiplier = 2.0f;
 
   /** Wheel Lateral Skid Grip Loss, lower number less grip on skid */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.0", UIMin = "0.0", ClampMax = "1.0", UIMax = "1.0"))
-  float SideSlipModifier;
+  float SideSlipModifier = 1.0f;
 
   /** Wheel Longitudinal Slip Threshold */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.0", UIMin = "0.0"))
-  float SlipThreshold;
+  float SlipThreshold = 20.0f;
 
   /** Wheel Lateral Skid Threshold */
   UPROPERTY(EditAnywhere, Category = Wheel, meta = (ClampMin = "0.0", UIMin = "0.0"))
-  float SkidThreshold;
+  float SkidThreshold = 20.0f;
 
   // steer angle in degrees for this wheel
   UPROPERTY(EditAnywhere, Category = WheelsSetup)
-  float MaxSteerAngle;
+  float MaxSteerAngle = 70.0f;
 
   /** Whether steering should affect this wheel */
   UPROPERTY(EditAnywhere, Category = WheelsSetup)
-  bool bAffectedBySteering;
+  bool bAffectedBySteering = true;
 
   /** Whether brake should affect this wheel */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  bool bAffectedByBrake;
+  bool bAffectedByBrake = true;
 
   /** Whether handbrake should affect this wheel */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  bool bAffectedByHandbrake;
+  bool bAffectedByHandbrake = true;
 
   /** Whether engine should power this wheel */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  bool bAffectedByEngine;
+  bool bAffectedByEngine = true;
 
   /** Advanced Braking System Enabled */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  bool bABSEnabled;
+  bool bABSEnabled = false;
 
   /** Straight Line Traction Control Enabled */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  bool bTractionControlEnabled;
+  bool bTractionControlEnabled = false;
 
   /** Max Wheelspin rotation rad/sec */
   UPROPERTY(EditAnywhere, Category = Wheel)
-  float MaxWheelspinRotation;
+  float MaxWheelspinRotation = 30.0f;
 
   /** Determines how the SetDriveTorque/SetBrakeTorque inputs are combined with the internal torques */
   UPROPERTY(EditAnywhere, Category = Wheel)
@@ -151,15 +151,15 @@ struct CARLA_API FWheelPhysicsControl
 
   /** How far the wheel can go above the resting position */
   UPROPERTY(EditAnywhere, Category = Suspension)
-  float SuspensionMaxRaise;
+  float SuspensionMaxRaise = 10.0f;
 
   /** How far the wheel can drop below the resting position */
   UPROPERTY(EditAnywhere, Category = Suspension)
-  float SuspensionMaxDrop;
+  float SuspensionMaxDrop = 10.0f;
 
   /** Suspension damping, larger value causes the suspension to come to rest faster [range 0 to 1] */
   UPROPERTY(EditAnywhere, Category = Suspension)
-  float SuspensionDampingRatio;
+  float SuspensionDampingRatio = 0.5f;
 
   /**
    *	Amount wheel load effects wheel friction.
@@ -168,23 +168,23 @@ struct CARLA_API FWheelPhysicsControl
     Lower value cures lift off over-steer, generally makes vehicle easier to handle under extreme motions.
    */
   UPROPERTY(EditAnywhere, Category = Suspension, meta = (ClampMin = "0.0", UIMin = "0.0", ClampMax = "1.0", UIMax = "1.0"))
-  float WheelLoadRatio;
+  float WheelLoadRatio = 0.5f;
 
   /** Spring Force (N/m) */
   UPROPERTY(EditAnywhere, Category = Suspension)
-  float SpringRate;
+  float SpringRate = 250.0f;
 
   /** Spring Preload (N/m) */
   UPROPERTY(EditAnywhere, Category = Suspension)
-  float SpringPreload;
+  float SpringPreload = 50.0f;
 
   /** Smooth suspension [0-off, 10-max] - Warning might cause momentary visual inter-penetration of the wheel against objects/terrain */
   UPROPERTY(EditAnywhere, Category = Suspension, meta = (ClampMin = "0.0", UIMin = "0", ClampMax = "10.0", UIMax = "10"))
-  int SuspensionSmoothing;
+  int SuspensionSmoothing = 0;
 
   /** Anti-roll effect */
   UPROPERTY(EditAnywhere, Category = Suspension, meta = (ClampMin = "0.0", UIMin = "0", ClampMax = "1.0", UIMax = "1"))
-  float RollbarScaling;
+  float RollbarScaling = 0.5f;
 
   /** Wheel suspension trace type, defaults to ray trace */
   UPROPERTY(EditAnywhere, Category = Suspension)
@@ -196,14 +196,14 @@ struct CARLA_API FWheelPhysicsControl
 
   /** max brake torque for this wheel (Nm) */
   UPROPERTY(EditAnywhere, Category = Brakes)
-  float MaxBrakeTorque;
+  float MaxBrakeTorque = 1500.0f;
 
   /**
    *	Max handbrake brake torque for this wheel (Nm). A handbrake should have a stronger brake torque
    *	than the brake. This will be ignored for wheels that are not affected by the handbrake.
    */
   UPROPERTY(EditAnywhere, Category = Brakes)
-  float MaxHandBrakeTorque;
+  float MaxHandBrakeTorque = 3000.0f;
 
   // Our index in the vehicle's (and setup's) wheels array
   UPROPERTY(transient)
