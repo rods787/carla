@@ -66,7 +66,11 @@ namespace ros2 {
     std::string topic_name = base;
     if (!_parent.empty())
       topic_name += _parent + "/";
-    topic_name += _name;
+    // Remove leading slash from name to avoid double slashes in topic path
+    std::string name_without_slash = _name;
+    if (!name_without_slash.empty() && name_without_slash[0] == '/')
+      name_without_slash = name_without_slash.substr(1);
+    topic_name += name_without_slash;
     _impl->_topic = _impl->_participant->create_topic(topic_name, _impl->_type->getName(), tqos);
     if (_impl->_topic == nullptr) {
         std::cerr << "Failed to create Topic" << std::endl;
