@@ -52,16 +52,16 @@ protected:
   virtual void PostPhysTick(UWorld *World, ELevelTick TickType, float DeltaTime) override;
 
   UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Detection")
-  float Range;
+  float Range = 100.0f;
 
   UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Detection")
-  float HorizontalFOV;
+  float HorizontalFOV = 30.0f;
 
   UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Detection")
-  float VerticalFOV;
+  float VerticalFOV = 30.0f;
 
   UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Detection")
-  int PointsPerSecond;
+  int PointsPerSecond = 1500;
 
 private:
 
@@ -81,12 +81,12 @@ private:
   FVector PrevLocation;
 
   struct RayData {
-    float Radius;
-    float Angle;
-    bool Hitted;
-    float RelativeVelocity;
-    FVector2D AzimuthAndElevation;
-    float Distance;
+    float Radius = 0.0f;
+    float Angle = 0.0f;
+    bool Hitted = false;
+    float RelativeVelocity = 0.0f;
+    FVector2D AzimuthAndElevation = FVector2D(0.0f, 0.0f);
+    float Distance = 0.0f;
   };
 
   std::vector<RayData> Rays;
