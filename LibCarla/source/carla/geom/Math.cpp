@@ -58,6 +58,16 @@ namespace geom {
     // transport point relative to the arc starting poistion and rotation
     const Vector3D rotated_p(RotatePointOnOrigin2D(p - start_pos, -heading));
 
+    // Handle zero curvature (straight line) case
+    if (std::abs(curvature) < std::numeric_limits<float>::epsilon()) {
+      // For a straight line, use simple distance to line segment calculation
+      const Vector3D end_pos = start_pos + Vector3D(
+          std::cos(heading) * length,
+          std::sin(heading) * length,
+          0.0f);
+      return DistanceSegmentToPoint(p, start_pos, end_pos);
+    }
+
     const float radius = 1.0f / curvature;
     const Vector3D circ_center(0.0f, radius, 0.0f);
 
