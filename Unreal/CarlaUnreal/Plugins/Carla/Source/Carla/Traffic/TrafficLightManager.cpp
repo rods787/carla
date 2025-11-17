@@ -566,10 +566,7 @@ void ATrafficLightManager::SpawnTrafficLights()
   check(GM);
   for(auto &SignalId : SignalsToSpawn)
   {
-    // TODO: should this be an assert?
-    // RELEASE_ASSERT(
-    //     Signals.count(SignalId) > 0,
-    //     "Reference to inexistent signal. Possible OpenDRIVE error.");
+    // Use warning instead of assert to handle potentially malformed OpenDRIVE data gracefully
     if (Signals.count(SignalId) == 0)
     {
       UE_LOG(LogCarla, Warning,
