@@ -26,8 +26,7 @@ A clear and concise description of what you expected to happen.
 
 **Logs**
 Paste the server and client logs. Server ones can be found at:
-  * Unreal Engine 4: _Unreal/CarlaUE4/Saved/Logs_
-  * Unreal Engine 5: _Unreal/CarlaUnreal/Saved/Logs_
+  * _Unreal/CarlaUnreal/Saved/Logs_
 
 **Scripts**
 Add any scripts relevant for the reproducibility of the error.
