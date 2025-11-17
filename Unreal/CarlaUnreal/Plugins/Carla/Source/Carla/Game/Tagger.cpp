@@ -97,7 +97,12 @@ bool ATagger::IsThing(const crp::CityObjectLabel &Label)
 FLinearColor ATagger::GetActorLabelColor(const AActor &Actor, const crp::CityObjectLabel &Label)
 {
   uint32 id = Actor.GetUniqueID();
-  // TODO: Warn if id > 0xffff.
+
+  // Warn if ID exceeds 16-bit range (will be truncated)
+  if (id > 0xffff)
+  {
+    UE_LOG(LogCarla, Warning, TEXT("Actor ID %u exceeds maximum encodable value 0xffff, ID will be truncated"), id);
+  }
 
   // Encode label and id like semantic segmentation does
   // TODO: Steal bits from R channel and maybe A channel?
