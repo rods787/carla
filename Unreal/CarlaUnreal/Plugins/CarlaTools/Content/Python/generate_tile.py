@@ -7,7 +7,7 @@ import subprocess
 
 
 """Generic function for running a commandlet with its arguments."""
-ue4_path = os.environ["UE4_ROOT"]
+ue_path = os.environ.get("UE5_ROOT", os.environ.get("UE4_ROOT", ""))
 uproject_path = unreal.Paths.project_dir() + ("CarlaUnreal.uproject")
 run = "-run=%s" % ("GenerateTileCommandlet")
 
@@ -27,7 +27,7 @@ arguments = args.paramstring
 
 if os.name == "nt":
     sys_name = "Win64"
-    editor_path = "%s/Engine/Binaries/%s/UE4Editor" % (ue4_path, sys_name)
+    editor_path = "%s/Engine/Binaries/%s/UnrealEditor" % (ue_path, sys_name)
     command = [editor_path, uproject_path, run]
     command.extend(arguments)
     print("Commandlet:", command)
@@ -35,7 +35,7 @@ if os.name == "nt":
     subprocess.check_call(command, shell=True)
 elif os.name == "posix":
     sys_name = "Linux"
-    editor_path = "%s/Engine/Binaries/%s/UE4Editor" % (ue4_path, sys_name)
+    editor_path = "%s/Engine/Binaries/%s/UnrealEditor" % (ue_path, sys_name)
     full_command = editor_path + " " + uproject_path + " " + run + " " + arguments
     print("Commandlet:", full_command)
     print("Arguments:", arguments)
