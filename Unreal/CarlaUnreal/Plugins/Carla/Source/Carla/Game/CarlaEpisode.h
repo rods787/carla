@@ -371,7 +371,7 @@ private:
 
   }
 
-  const uint64 Id = 0u;
+  const uint64 Id;
 
   // simulation time
   double ElapsedGameTime = 0.0;
