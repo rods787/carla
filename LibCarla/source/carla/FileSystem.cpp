@@ -17,8 +17,12 @@ namespace carla {
 
   void FileSystem::ValidateFilePath(std::string &filepath, const std::string &ext) {
     fs::path path(filepath);
-    if (!ext.empty() && path.extension() != ext)
-      path.replace_extension(ext);
+    if (!ext.empty()) {
+      // Normalize extension: add leading dot if not present
+      std::string normalized_ext = (ext[0] == '.') ? ext : ("." + ext);
+      if (path.extension() != normalized_ext)
+        path.replace_extension(normalized_ext);
+    }
     auto parent = path.parent_path();
     if (!fs::exists(parent))
       fs::create_directories(parent);
