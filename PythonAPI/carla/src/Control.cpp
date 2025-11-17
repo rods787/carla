@@ -391,6 +391,14 @@ void export_control() {
     .def(self_ns::str(self_ns::self))
   ;
 
+  // Add backwards compatibility alias for v0.9.12 code
+  class_<cr::WalkerBoneControlIn>("WalkerBoneControl")
+    .def("__init__", raw_function(WalkerBoneControl_init))
+    .def(init<>())
+    .add_property("bone_transforms", &GetBonesTransform, &SetBonesTransform)
+    .def(self_ns::str(self_ns::self))
+  ;
+
   class_<cr::WalkerBoneControlOut>("WalkerBoneControlOut")
     .def("__init__", raw_function(WalkerBoneControl_init))
     .def(init<>())
