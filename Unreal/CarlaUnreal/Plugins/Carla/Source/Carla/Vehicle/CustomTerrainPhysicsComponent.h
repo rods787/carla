@@ -31,6 +31,7 @@ THIRD_PARTY_INCLUDES_END
 
 #include "CustomTerrainPhysicsComponent.generated.h"
 
+class ALandscapeProxy;
 
 UENUM(BlueprintType)
 enum EDefResolutionType
