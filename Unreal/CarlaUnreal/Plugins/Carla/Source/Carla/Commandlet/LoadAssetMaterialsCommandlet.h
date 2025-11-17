@@ -110,7 +110,7 @@ private:
 
   FDecalsProperties DecalsProperties;
 
-  bool FilledData;
+  bool FilledData = false;
 
-  bool ReadConfigFile;
+  bool ReadConfigFile = false;
 };
