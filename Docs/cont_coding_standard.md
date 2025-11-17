@@ -32,11 +32,11 @@
     (`clang++-8 -Wall -Wextra -std=C++14 -Wno-missing-braces`).
   * The use of `throw` is forbidden, use `carla::throw_exception` instead.
   * Unreal C++ code (CarlaUnreal and Carla plugin) follow the
-    [Unreal Engine's Coding Standard][ue4link] with the exception of using
+    [Unreal Engine's Coding Standard][uelink] with the exception of using
     spaces instead of tabs.
   * LibCarla uses a variation of [Google's style guide][googlelink].
   * Uses of `try-catch` blocks should be surrounded by
     `#ifndef LIBCARLA_NO_EXCEPTIONS` if the code is used in the server-side.
 
-[ue4link]: https://docs.unrealengine.com/latest/INT/Programming/Development/CodingStandard/
+[uelink]: https://docs.unrealengine.com/latest/INT/Programming/Development/CodingStandard/
 [googlelink]: https://google.github.io/styleguide/cppguide.html
