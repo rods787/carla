@@ -162,7 +162,7 @@ def get_image_point(bone_trans):
         # transform to camera coordinates
         point_camera = np.dot(world_2_camera, bone)
 
-        # New we must change from UE4's coordinate system to an "standard"
+        # Now we must change from Unreal Engine's coordinate system to a "standard"
         # (x, y ,z) -> (y, -z, x)
         # and we remove the fourth component also
         point_camera = [point_camera[1], -point_camera[2], point_camera[0]]
