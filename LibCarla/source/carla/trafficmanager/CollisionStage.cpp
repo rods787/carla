@@ -53,7 +53,7 @@ void CollisionStage::Update(const unsigned long index) {
       const float collision_radius_stop = COLLISION_RADIUS_STOP + length;
       collision_radius_square = SQUARE(collision_radius_stop);
     }
-    if (distance_to_leading > collision_radius_square) {
+    if (SQUARE(distance_to_leading) > collision_radius_square) {
         collision_radius_square = SQUARE(distance_to_leading);
     }
 
